@@ -1,0 +1,127 @@
+[
+  {
+    "epoch": 1,
+    "train_rmse_years": 13.538480593333595,
+    "val_rmse_years": 14.461347065529987
+  },
+  {
+    "epoch": 2,
+    "train_rmse_years": 12.018907573488706,
+    "val_rmse_years": 13.687516560784983
+  },
+  {
+    "epoch": 3,
+    "train_rmse_years": 11.115518249648387,
+    "val_rmse_years": 13.494212288411795
+  },
+  {
+    "epoch": 4,
+    "train_rmse_years": 9.953916392964206,
+    "val_rmse_years": 12.885471687536576
+  },
+  {
+    "epoch": 5,
+    "train_rmse_years": 9.304814585167458,
+    "val_rmse_years": 12.90646329901739
+  },
+  {
+    "epoch": 6,
+    "train_rmse_years": 8.902958387671248,
+    "val_rmse_years": 12.37862157238593
+  },
+  {
+    "epoch": 7,
+    "train_rmse_years": 8.278446655090717,
+    "val_rmse_years": 11.88161981166714
+  },
+  {
+    "epoch": 8,
+    "train_rmse_years": 8.396095113567577,
+    "val_rmse_years": 11.746711022109153
+  },
+  {
+    "epoch": 9,
+    "train_rmse_years": 8.175666567296929,
+    "val_rmse_years": 11.343146571872841
+  },
+  {
+    "epoch": 10,
+    "train_rmse_years": 7.329442564763042,
+    "val_rmse_years": 11.143438920303044
+  },
+  {
+    "epoch": 11,
+    "train_rmse_years": 7.490907225493047,
+    "val_rmse_years": 11.199210320302303
+  },
+  {
+    "epoch": 12,
+    "train_rmse_years": 7.397911094995741,
+    "val_rmse_years": 11.361126984565033
+  },
+  {
+    "epoch": 13,
+    "train_rmse_years": 7.043905880576571,
+    "val_rmse_years": 11.044188697072551
+  },
+  {
+    "epoch": 14,
+    "train_rmse_years": 7.235415983432314,
+    "val_rmse_years": 11.21912699615703
+  },
+  {
+    "epoch": 15,
+    "train_rmse_years": 6.458602176277435,
+    "val_rmse_years": 11.501561691877809
+  },
+  {
+    "epoch": 16,
+    "train_rmse_years": 7.1963591686214965,
+    "val_rmse_years": 11.25189046218427
+  },
+  {
+    "epoch": 17,
+    "train_rmse_years": 6.4913880481272415,
+    "val_rmse_years": 10.789853031083242
+  },
+  {
+    "epoch": 18,
+    "train_rmse_years": 6.274445412619012,
+    "val_rmse_years": 10.78332168676084
+  },
+  {
+    "epoch": 19,
+    "train_rmse_years": 6.485540664040699,
+    "val_rmse_years": 10.524352457801994
+  },
+  {
+    "epoch": 20,
+    "train_rmse_years": 5.74657863097563,
+    "val_rmse_years": 10.781838532935103
+  },
+  {
+    "epoch": 21,
+    "train_rmse_years": 6.333797518203131,
+    "val_rmse_years": 10.863667289970614
+  },
+  {
+    "epoch": 22,
+    "train_rmse_years": 6.266578152912502,
+    "val_rmse_years": 10.82877046366643
+  },
+  {
+    "epoch": 23,
+    "train_rmse_years": 5.729123464724778,
+    "val_rmse_years": 10.681570812412057
+  },
+  {
+    "epoch": 24,
+    "train_rmse_years": 5.770119245416199,
+    "val_rmse_years": 10.47619168089092
+  },
+  {
+    "epoch": 25,
+    "train_rmse_years": 5.772265743561213,
+    "val_rmse_years": 10.374480841082686
+  }
+]
