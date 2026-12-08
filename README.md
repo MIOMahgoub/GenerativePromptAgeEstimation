@@ -5,9 +5,9 @@ CAP 6415 Computer Vision competition project.
 ## Task
 
 Predict the age specified in the generative-model prompt used to create
-each face image. The target is prompt age, which may differ from apparent age.
+each face image. Prompt age may differ from apparent age.
 
-Evaluation metric: root mean squared error (RMSE), reported in years.
+Evaluation metric: root mean squared error (RMSE), measured in years.
 Lower is better.
 
 Submission format:
@@ -17,111 +17,169 @@ Image,Age
 example.jpg,45.5
 ```
 
+## Submitted results
+
+| Evaluation | RMSE (years) |
+|---|---:|
+| Local validation | 5.9312 |
+| Kaggle public leaderboard | 7.10 |
+
+The submitted model is an age-pretrained Vision Transformer fine-tuned
+on competition prompt-age labels. Epoch 41 was selected using local
+validation RMSE during a 60-epoch experiment.
+
+The submission contains 96 continuous predictions without rounding or
+clipping. The public leaderboard score was obtained after model selection.
+
 ## Data and validation
 
-- 424 labeled training images.
+- 424 labeled images, with ages ranging from 4 to 103.
 - 96 unlabeled test images.
-- Training ages range from 4 to 103.
 - Fixed split: 339 fitting images and 85 validation images.
 - Split seed: 42, stratified by broad age groups.
-- No overlapping filenames or byte-identical image files were found
-  between the fitting and validation portions.
+- No overlapping filenames or byte-identical files were found between
+  the fitting and validation portions.
 
-Competition data is obtained through Kaggle and the instructor-provided
-test-image archive. Data and authentication credentials are not included
-in this repository.
+Validation labels were used for evaluation and model selection, not
+gradient updates. Calibration and regression models were fitted only
+on fitting-set data.
 
-## Experiments completed
+Obtain competition data through Kaggle and the instructor-provided
+test-image archive. Images and authentication credentials are not
+included in this repository.
 
-All results below use the same held-out validation split.
+## Experiments
 
-| Experiment | Best validation RMSE (years) |
+All validation results use the same held-out split.
+
+| Experiment | Validation RMSE (years) |
 |---|---:|
-| Constant prediction: mean fitting-set age | 29.13 |
-| ImageNet-pretrained ResNet-18, frozen backbone | 15.02 |
-| Fine-tune ResNet-18 layer4 and regression head | 13.08 |
-| Fine-tuning with training augmentation, 25 epochs | 10.37 |
-| Continue augmented fine-tuning to 40 epochs | 9.51 |
+| Mean fitting-age baseline | 29.13 |
+| ImageNet ResNet-18, frozen backbone | 15.02 |
+| ResNet layer4 and regression-head fine-tuning | 13.08 |
+| Augmented ResNet fine-tuning, 25 epochs | 10.37 |
+| Augmented ResNet fine-tuning, 40 epochs | 9.51 |
+| Full ResNet fine-tuning | 9.29 |
+| Age-pretrained ViT without competition fine-tuning | 12.67 |
+| Age-pretrained ViT with linear calibration | 11.93 |
+| Augmented ResNet + calibrated age ViT ensemble | 8.58 |
+| Fully fine-tuned ResNet + calibrated age ViT ensemble | 8.60 |
+| Frozen EfficientNet-B0 features + Ridge regression | 10.42 |
+| Original two-model ensemble blended with EfficientNet | 8.58 |
+| Age-pretrained ViT fine-tuned on prompt ages | **5.93** |
 
-The regression head was first trained for 30 epochs.
-Each initial fine-tuning experiment started from that saved head-training
-checkpoint. The augmented experiment was then continued from 25 to
-40 fine-tuning epochs; its best checkpoint occurred at epoch 38.
+EfficientNet Ridge regularization was selected using five-fold
+cross-validation within the fitting set. Feature scaling was fitted
+separately within each fold.
 
-These are local validation results, not Kaggle leaderboard scores.
+The final submitted model is the fine-tuned age ViT alone.
 
-## Method
+## Final method
 
-The ResNet-18 classifier was replaced with a single-output regression head.
-Age targets were divided by 100 during training, and predictions were
-converted back to years for evaluation.
+Starting model:
+https://huggingface.co/abhilash88/age-gender-prediction
 
-- Loss: mean squared error.
-- Batch size: 32.
-- Frozen-head optimizer: Adam, learning rate 0.001.
-- Fine-tuning optimizer: AdamW, weight decay 0.0001.
-- Fine-tuning learning rates: 0.00001 for layer4 and 0.0001 for the head.
-- BatchNorm running statistics remained fixed during fine-tuning.
-- Validation preprocessing remained deterministic.
-- Training augmentation used random cropping and horizontal flipping.
+Source revision used:
+`197eea7efe525284e55f82d51368c43d18a7f5b2`
 
-The notebook contains the exact preprocessing and training code.
+The model has a ViT backbone and separate age and gender heads.
+Only the age prediction is used.
 
-## Running the current notebook
+Fine-tuning enabled:
+- The last two transformer blocks.
+- Final backbone layer normalization.
+- The age regression head.
 
-1. Obtain access to the Kaggle competition using the required FAU account.
-2. Open the notebook in Google Colab and select a GPU runtime.
-3. Install its required packages.
-4. Authenticate with KaggleHub through its login prompt.
-   Do not put API tokens in notebook source or Git.
-5. Download competition files using the notebook's KaggleHub cell.
-6. Upload the instructor-provided test ZIP to Google Drive and adjust
-   the notebook path if necessary.
-7. Mount Drive and run cells in order.
+The remaining parameters stayed frozen.
 
-The notebook currently uses Google Drive to save checkpoints and results.
-Adjust `OUTPUT_DIR` for another environment.
+Training configuration:
+- AdamW optimizer; weight decay 0.0001.
+- Backbone learning rate: 0.000001.
+- Age-head learning rate: 0.0001.
+- Batch size: 8.
+- Loss: mean squared age error divided by 10,000.
+- Gradient clipping: maximum norm 1.0.
+- Training extended in stages to 20, 40, and 60 epochs.
+- Best checkpoint: epoch 41.
+- Dropout enabled in trained blocks and the age head during training;
+  disabled for evaluation.
 
-Full-notebook execution retrains the experiments. Instructions for
-inference from the final selected checkpoint will be added when the
-submission model is finalized.
+Preprocessing used the source ViTImageProcessor with an explicit
+224 × 224 center-crop size. This final ViT experiment did not use
+random image augmentation.
 
-## Current status
+Older checkpoint parameter names were mapped to the installed
+Transformers naming convention. Strict loading checked all weights.
+Before fine-tuning, the PyTorch implementation reproduced the ONNX
+model's 12.67-year validation RMSE.
 
-Completed:
-- Data loading and test-image coverage checks.
-- Fixed validation split and constant baseline.
-- ResNet-18 experiments and validation error analysis.
-- Checkpoint and experiment-output saving.
+## Running the notebook in Google Colab
 
-Pending:
-- Evaluate an additional age-pretrained model.
-- Finalize the prediction approach.
-- Generate and verify the submission CSV.
-- Submit to Kaggle and record the score.
-- Finalize dependency versions and checkpoint retrieval instructions.
+Notebook: `Mahgoub_CAP6415_Comp_GPAE.ipynb`
+
+1. Open the notebook in Google Colab with a GPU runtime.
+2. Install the required packages.
+3. Authenticate through the KaggleHub login prompt.
+4. Download the Kaggle competition files.
+5. Place the provided test ZIP in Google Drive and adjust
+   the notebook path as necessary.
+6. Mount Drive and configure `OUTPUT_DIR`.
+
+The notebook records exploratory experiments and final-model training.
+Some training cells resume from saved checkpoints. A fresh experiment
+should use a separate output directory.
+
+A complete fresh-environment execution has not been verified.
+
+## Reproducing the submitted predictions
+
+Checkpoint: `age_vit_prompt_finetune_best.pt`
+
+[Download the selected checkpoint](https://drive.google.com/file/d/1wNSJI5BI0WBV-O3DfaLLbT3UiT1zF4ke/view?usp=sharing)
+
+Use the notebook's corrected `TrainableAgeViT` definition and matching
+processor, load the fine-tuned checkpoint with strict weight matching,
+and run the final test-prediction/export cell in evaluation mode.
+Training does not need to be repeated when using the saved checkpoint.
+
+The final export cell saves `submission_age_vit_fallback.csv`.
+It checks image coverage, 96 rows, sample-submission ordering, correct
+column names, and finite predictions.
 
 ## Limitations
 
-The dataset is small, and repeated model selection on one validation split
-can make the reported validation score optimistic. No cross-validation
-has been completed. Performance on synthetic prompt ages may differ from
-performance on real faces or biological age estimation.
+Only 85 images were available for held-out validation. Repeated model
+and checkpoint selection can make this score optimistic. The final
+ViT was not evaluated through cross-validation.
+
+The submitted model used 339 fitting images; validation images were
+not added to its training set.
+
+Local validation RMSE was 5.9312, while public leaderboard RMSE was
+7.10. Performance therefore differed between the two evaluation sets.
 
 ## Attribution
 
-The ResNet-18 architecture and ImageNet-pretrained
-`ResNet18_Weights.IMAGENET1K_V1` weights are provided by Torchvision.
+- ResNet-18 and EfficientNet-B0 with ImageNet weights: Torchvision.
+- Original age-pretrained ViT:
+  https://huggingface.co/abhilash88/age-gender-prediction
+- ONNX conversion used for initial evaluation:
+  https://huggingface.co/onnx-community/age-gender-prediction-ONNX
 
-Additional pretrained models, if used, will be documented with their
-source, revision, license, and preprocessing requirements.
+The age-model repositories list an Apache-2.0 license. The original
+model reports training on UTKFace.
+
+ONNX source revision used:
+`6c138f6454d37dd55e5d4648e23e1ec23844e705`
+
+This project adapts pretrained models and does not claim to have
+trained their original representations from scratch.
 
 ## AI assistance disclosure
 
-OpenAI ChatGPT assisted with planning, code generation, debugging,
-interpretation of results, and documentation drafts. The notebook was
-executed by the student in Google Colab. AI assistance will be disclosed
-as required by the competition rules.
+OpenAI ChatGPT assisted with experiment planning, review,
+debugging, and documentation drafts.
+I executed the experiments in Google Colab and submitted the predictions.
 
 ## Competition
 
