@@ -1,0 +1,13 @@
+{
+  "method": "50% full-data age ViT + 50% full-data FaRL RBF SVR",
+  "svr_settings": {
+    "svr__C": 30.0,
+    "svr__epsilon": 0.5,
+    "svr__gamma": 1.0
+  },
+  "repeated_fit_cv_rmse": 5.4688421391273145,
+  "ensemble_validation_rmse": 5.00365005453315,
+  "training_images_final": 424,
+  "test_images": 96,
+  "rounding_or_clipping": false
+}

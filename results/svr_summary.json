@@ -1,0 +1,13 @@
+{
+  "selected_settings": {
+    "svr__C": 100.0,
+    "svr__epsilon": 1.0,
+    "svr__gamma": 1.0
+  },
+  "fit_cv_rmse": 5.559300303919189,
+  "validation_rmse": 5.062303935659056,
+  "ensemble_validation_rmse": 4.974883742047983,
+  "vit_weight": 0.5,
+  "svr_weight": 0.5,
+  "final_training_images": 424
+}

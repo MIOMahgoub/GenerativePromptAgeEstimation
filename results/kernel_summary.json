@@ -1,0 +1,9 @@
+{
+  "selected_settings": {
+    "regressor__kernel__alpha": 0.1,
+    "regressor__kernel__gamma": 1.0
+  },
+  "fit_cv_rmse": 5.559720229022235,
+  "validation_rmse": 5.03889444571587,
+  "ensemble_validation_rmse": 5.014423271052707
+}
