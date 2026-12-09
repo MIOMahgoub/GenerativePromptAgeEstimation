@@ -131,20 +131,21 @@ should use a separate output directory.
 
 A complete fresh-environment execution has not been verified.
 
-## Reproducing the submitted predictions
+## Saved predictions and checkpoint recovery
 
-Checkpoint: `age_vit_prompt_finetune_best.pt`
+The accepted submission is `submission_age_vit_fallback.csv`,
+which achieved 7.10 public leaderboard RMSE. Its original selected
+checkpoint was epoch 41, with validation RMSE of 5.9312.
 
-[Download the selected checkpoint](https://drive.google.com/file/d/1wNSJI5BI0WBV-O3DfaLLbT3UiT1zF4ke/view?usp=sharing)
+During a later recovery session, the available checkpoint and its
+downloaded copy contained epoch-13 weights instead. The cause has
+not been established. Consequently, that checkpoint does not
+reproduce the accepted submission.
 
-Use the notebook's corrected `TrainableAgeViT` definition and matching
-processor, load the fine-tuned checkpoint with strict weight matching,
-and run the final test-prediction/export cell in evaluation mode.
-Training does not need to be repeated when using the saved checkpoint.
-
-The final export cell saves `submission_age_vit_fallback.csv`.
-It checks image coverage, 96 rows, sample-submission ordering, correct
-column names, and finite predictions.
+The submitted CSV and recorded notebook outputs were preserved.
+A separate fine-tuning experiment is underway, with checkpoint
+save verification. Its results and checkpoint access will be
+documented after evaluation.
 
 ## Limitations
 
