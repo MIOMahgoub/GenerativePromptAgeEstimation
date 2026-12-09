@@ -74,7 +74,7 @@ separately within each fold.
 
 The final submitted model is the fine-tuned age ViT alone.
 
-## Final method
+## First Submission
 
 Starting model:
 https://huggingface.co/abhilash88/age-gender-prediction
